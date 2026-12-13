@@ -54,12 +54,6 @@ a{color:inherit}
 .gcard:hover img{transform:scale(1.06)}
 .gcard .gcap{padding:14px 18px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
 .gcard .gcap i{font-style:normal;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em}
-.gwrap .gnav{position:absolute;top:calc(50% - 30px);width:46px;height:46px;border-radius:50%;background:rgba(255,253,248,.95);border:1px solid var(--line);font-size:26px;line-height:1;display:none;place-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);z-index:2}
-.gwrap .gp{left:max(16px,calc(50vw - 560px))}.gwrap .gn{right:max(16px,calc(50vw - 560px))}
-@media (hover:hover) and (min-width:760px){.gwrap .gnav{display:grid}}
-.gdots{display:flex;justify-content:center;gap:8px;margin-top:-6px}
-.gdots b{width:8px;height:8px;border-radius:99px;background:var(--line);transition:.3s}
-.gdots b.on{width:24px;background:var(--accent)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .gal .gph:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:21/9}
 .gph{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;padding:0;border:1px solid var(--line);background:var(--line)}
@@ -212,12 +206,21 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,5vw,56px);l
 @keyframes ping{70%{box-shadow:0 0 0 7px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .ecard.hl{outline-color:var(--accent);transform:scale(1);opacity:1}
 .ecard.win{outline-color:var(--accent);transform:scale(1.04);opacity:1;box-shadow:0 0 0 8px rgba(163,35,57,.18),0 30px 50px -24px rgba(0,0,0,.5)}
+.rail{cursor:grab}.rail.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}.rail.drag *{pointer-events:none}.rail img{-webkit-user-drag:none;user-select:none}
+.cbar{display:flex;align-items:center;gap:14px;margin-top:6px}
+.cbtn{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 12px 22px -12px rgba(0,0,0,.5);transition:transform .2s,opacity .25s,background .2s}
+.cbtn:hover{transform:scale(1.07);background:var(--accent)}
+.cbtn:active{transform:scale(.94)}
+.cbtn.hide{opacity:.28;pointer-events:none;box-shadow:none}
+.ctrack{flex:1;height:4px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.ctrack i{position:absolute;left:0;top:0;bottom:0;width:20%;border-radius:9px;background:var(--accent);transition:left .25s,width .25s}
+.ccount{flex:none;min-width:54px;text-align:center;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .rbtn{position:absolute;top:42%;z-index:3;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .2s}
 .rbtn:hover{transform:scale(1.08)}
 .rbtn.hide{opacity:0;pointer-events:none}
 .rbtn.l{left:max(8px,calc(50% - 560px))}.rbtn.r{right:max(8px,calc(50% - 560px))}
 .empty{padding:36px 20px;color:var(--muted);font-weight:600;white-space:nowrap}
-@media (max-width:759px){.rbtn{display:none}.ecard{width:280px}}
+@media (max-width:759px){.ecard{width:280px}.cbtn{width:46px;height:46px}}
 /* review */
 .rev{background:var(--dark);color:#fff;border-radius:28px;padding:48px 28px;text-align:center;position:relative;overflow:hidden}
 .rev::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:100%;background:radial-gradient(closest-side,rgba(163,35,57,.55),transparent 70%)}
@@ -339,7 +342,7 @@ ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-r
     </div>
   </div>
 
-  <section class="blk" id="home" style="padding:8px 0 24px"><div class="railwrap gwrap"><div class="rail grail" id="gal"></div><button class="gnav gp" id="gal-p" aria-label="Anterior">&#8249;</button><button class="gnav gn" id="gal-n" aria-label="Próxima">&#8250;</button></div><div class="gdots" id="gal-d"></div></section>
+  <section class="blk" id="home" style="padding:8px 0 24px"><div class="railwrap gwrap"><div class="rail grail" id="gal"></div></div><div class="cbar wrap"><button class="cbtn" id="gal-p" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ctrack" aria-hidden="true"><i id="gal-f"></i></div><span class="ccount" id="gal-c"></span><button class="cbtn" id="gal-n" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></section>
 
   <section class="blk" id="info"><div class="wrap">
     <div class="sh"><div><div class="n">01</div><h2 id="t-info"></h2></div><p id="p-info"></p></div>
@@ -361,10 +364,9 @@ ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-r
     <div class="sh"><div><div class="n">03</div><h2 id="t-eat"></h2></div><p id="p-eat"></p></div>
     <div class="chips" id="chips"></div>
     <div class="railwrap">
-      <button class="rbtn l" id="r-prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
       <div class="rail" id="g-eat"></div>
-      <button class="rbtn r" id="r-next" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
+    <div class="cbar wrap"><button class="cbtn" id="r-prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ctrack" aria-hidden="true"><i id="r-f"></i></div><span class="ccount" id="r-c"></span><button class="cbtn" id="r-next" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div></section>
 
   <section class="blk" id="rate"><div class="wrap">
@@ -644,8 +646,7 @@ function updAct(){
   var atEnd=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;
   if(atEnd&&cards.length)best=cards[cards.length-1];
   cards.forEach(function(el){el.classList.toggle('act',el===best)});
-  $('#r-prev').classList.toggle('hide',r.scrollLeft<4);
-  $('#r-next').classList.toggle('hide',atEnd||r.scrollWidth<=r.clientWidth+4);
+  setBar(r,'#r-f','#r-c','#r-prev','#r-next',cards.length?(([].indexOf.call(cards,best))+1)+' / '+cards.length:'');
 }
 function toCard(el){var r=$('#g-eat'),padL=parseFloat(getComputedStyle(r).paddingLeft)||0;r.scrollTo({left:el.offsetLeft-padL,behavior:'smooth'})}
 function surprise(){
@@ -1041,14 +1042,21 @@ var lbI=0;
 function renderGallery(){
   var r=$('#gal');
   r.innerHTML=GAL.map(function(g,i){return '<button class="gcard" data-lb="'+i+'" aria-label="'+L(g.t)+'"><div class="gimg"><img src="'+PH[g.k]+'" alt="'+L(g.t)+'"></div><div class="gcap"><span>'+L(g.t)+'</span><i>'+(i+1)+' / '+GAL.length+'</i></div></button>'}).join('');
-  $('#gal-d').innerHTML=GAL.map(function(){return '<b></b>'}).join('');
   galDots();
 }
-function galDots(){
-  var r=$('#gal'),cs=r.children,d=$('#gal-d').children;if(!cs.length)return;
-  var w=cs[0].offsetWidth+16,i=Math.max(0,Math.min(cs.length-1,Math.round(r.scrollLeft/w)));
-  for(var k=0;k<d.length;k++)d[k].className=k===i?'on':'';
+function setBar(r,fid,cid,pid,nid,cnt,idx){
+  var f=$(fid),w=r.scrollWidth,vis=r.clientWidth,max=w-vis,pct=Math.min(100,vis/w*100);
+  f.style.width=pct+'%';f.style.left=(max>0?r.scrollLeft/max*(100-pct):0)+'%';
+  if(cnt)$(cid).textContent=cnt;
+  $(pid).classList.toggle('hide',r.scrollLeft<4);
+  $(nid).classList.toggle('hide',r.scrollLeft+vis>=w-4);
 }
+function galDots(){
+  var r=$('#gal'),cs=r.children;if(!cs.length)return;
+  var w=cs[0].offsetWidth+16,i=Math.max(0,Math.min(cs.length-1,Math.round(r.scrollLeft/w)));
+  setBar(r,'#gal-f','#gal-c','#gal-p','#gal-n',(i+1)+' / '+cs.length);
+}
+addEventListener('resize',galDots);
 $('#gal').addEventListener('scroll',galDots,{passive:true});
 function galGo(dir){var r=$('#gal'),w=r.children[0].offsetWidth+16;r.scrollBy({left:dir*w,behavior:'smooth'})}
 $('#gal-p').onclick=function(){galGo(-1)};$('#gal-n').onclick=function(){galGo(1)};
@@ -1110,6 +1118,35 @@ addEventListener('scroll',spy,{passive:true});
 (function(){var tk=0,r=$('#g-eat');r.addEventListener('scroll',function(){cancelAnimationFrame(tk);tk=requestAnimationFrame(updAct)},{passive:true});
   $('#r-prev').onclick=function(){r.scrollBy({left:-316,behavior:'smooth'})};$('#r-next').onclick=function(){r.scrollBy({left:316,behavior:'smooth'})};
   addEventListener('resize',updAct)})();
+/* arrastar com o mouse nos carrosséis */
+(function(){
+  document.querySelectorAll('.rail').forEach(function(r){
+    var down=false,sx=0,sl=0,moved=0,pid=null;
+    r.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      down=true;moved=0;sx=e.clientX;sl=r.scrollLeft;pid=e.pointerId;
+    });
+    r.addEventListener('pointermove',function(e){
+      if(!down)return;
+      var dx=e.clientX-sx;
+      if(!moved&&Math.abs(dx)<5)return;
+      if(!moved){moved=1;r.classList.add('drag');try{r.setPointerCapture(pid)}catch(_){}}
+      r.scrollLeft=sl-dx;
+    });
+    function end(){
+      if(!down)return;down=false;
+      if(moved){
+        r.classList.remove('drag');
+        var st=getComputedStyle(r);var first=r.children[0];
+        if(first){var w=first.offsetWidth+16,pad=parseFloat(st.paddingLeft)||0;
+          var i=Math.round((r.scrollLeft)/w);r.scrollTo({left:i*w,behavior:'smooth'})}
+        r.setAttribute('data-moved','1');setTimeout(function(){r.removeAttribute('data-moved')},60);
+      }
+    }
+    r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);
+    r.addEventListener('click',function(e){if(r.getAttribute('data-moved')){e.stopPropagation();e.preventDefault()}},true);
+  });
+})();
 buildMap();renderPage();spy();
 })();
 </script>
