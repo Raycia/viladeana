@@ -222,6 +222,16 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(34px,5vw,56px);l
 .empty{padding:36px 20px;color:var(--muted);font-weight:600;white-space:nowrap}
 @media (max-width:759px){.ecard{width:280px}.cbtn{width:46px;height:46px}}
 /* review */
+.rvl{display:grid;gap:20px}
+.rvc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px 36px 32px;overflow:hidden}
+.rvc:before{content:"\201C";position:absolute;top:-8px;left:22px;font-family:var(--f-display);font-size:150px;line-height:1;color:var(--accent);opacity:.16;pointer-events:none}
+.rvc .rvt{display:grid;gap:14px;font-size:clamp(16px,1.9vw,19px);line-height:1.6;max-width:820px}
+.rvc .rvt p{margin:0}
+.rvc .rvt p:first-child{font-family:var(--f-display);font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.005em}
+.rvc .rvf{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rvc .rvn{font-weight:700}
+.rvc .rvs{color:var(--muted);font-size:13px;font-weight:600}
+@media (max-width:560px){.rvc{padding:40px 22px 26px}}
 .rev{background:var(--dark);color:#fff;border-radius:28px;padding:48px 28px;text-align:center;position:relative;overflow:hidden}
 .rev::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:100%;background:radial-gradient(closest-side,rgba(163,35,57,.55),transparent 70%)}
 .rev>*{position:relative}
@@ -369,9 +379,14 @@ ol.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-r
     <div class="cbar wrap"><button class="cbtn" id="r-prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ctrack" aria-hidden="true"><i id="r-f"></i></div><span class="ccount" id="r-c"></span><button class="cbtn" id="r-next" aria-label="Próximo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div></section>
 
+  <section class="blk" id="reviews"><div class="wrap">
+    <div class="sh"><div><div class="n">04</div><h2 id="t-rev"></h2></div><p id="p-rev"></p></div>
+    <div class="rvl" id="rv-list"></div>
+  </div></section>
+
   <section class="blk" id="rate"><div class="wrap">
     <div class="rev">
-      <div class="n" style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#F0A6B3;margin-bottom:14px">04</div>
+      <div class="n" style="font-size:12px;font-weight:700;letter-spacing:.14em;color:#F0A6B3;margin-bottom:14px">05</div>
       <h2 id="t-rate"></h2>
       <p id="p-rate"></p>
       <div class="stars" id="stars" role="radiogroup"></div>
@@ -445,8 +460,9 @@ var T={
   eyebrow:'Guia do hóspede · Tiradentes, MG',
   title:'Seja bem-vindo à <em>Vila DeAna.</em>',
   lead:'Tudo o que você precisa saber sobre a casa, a cidade e como aproveitar cada dia. Toque em qualquer cartão.',
-  nav:['Informações','Passeios','Onde comer','Avalie'],
-  wifiQ:'Wi-Fi', ci:'Check-in 15h', co:'Check-out 11h', host:'Falar com o anfitrião',
+  nav:['Informações','Passeios','Onde comer','Depoimentos','Avalie'],
+  rv:'O que dizem os hóspedes', pRv:'Palavras de quem já esteve na Vila DeAna.', rvnote:'Hóspedes da Vila DeAna',
+  wifiQ:'Wi-Fi', ci:'Check-in 14h', co:'Check-out 12h', host:'Falar com o anfitrião',
   info:'Informações úteis', pInfo:'O que normalmente chega por WhatsApp, agora em um só lugar.',
   see:'Principais pontos turísticos', pSee:'Mapa ilustrativo: arraste, aproxime e toque em um ponto. A rota real abre no Google Maps ou no Waze.',
   eat:'Onde comer', pEat:'Cafeterias, restaurantes e bares escolhidos pelo anfitrião. Filtre, deslize os cartões ou deixe a casa escolher por você.',
@@ -464,8 +480,9 @@ var T={
   eyebrow:'Guest guide · Tiradentes, Brazil',
   title:'Welcome to <em>Vila DeAna.</em>',
   lead:'Everything you need to know about the house, the town and how to enjoy every day. Tap any card.',
-  nav:['Info','Sights','Where to eat','Review'],
-  wifiQ:'Wi-Fi', ci:'Check-in 3 pm', co:'Check-out 11 am', host:'Message your host',
+  nav:['Info','Sights','Where to eat','Guest reviews','Review'],
+  rv:'What guests say', pRv:'Words from people who have stayed at Vila DeAna.', rvnote:'Vila DeAna guests · translated from Portuguese',
+  wifiQ:'Wi-Fi', ci:'Check-in 2 pm', co:'Check-out 12 pm', host:'Message your host',
   info:'Useful information', pInfo:'The things that usually arrive on WhatsApp, now in one place.',
   see:'Main attractions', pSee:'Illustrated map: drag, zoom and tap a point. The real route opens in Google Maps or Waze.',
   eat:'Where to eat', pEat:'Cafés, restaurants and bars picked by your host. Filter, swipe the cards or let the house pick for you.',
@@ -513,7 +530,7 @@ var INFO=[
   st:{pt:['No check-out, devolva o controle do portão à caixa cofre, pelo lado externo.','Feche a porta: a fechadura tranca automaticamente.','Precisa de mais tempo? Combine com o anfitrião com antecedência.'],en:['At check-out, return the gate remote to the lockbox, on the outside.','Close the door: the lock engages automatically.','Need more time? Arrange it with your host in advance.']}},
  {id:'home',ic:'tv',vis:'none',
   t:{pt:'O que a casa oferece',en:'What the house offers'},s:{pt:'Conforto para a sua estadia',en:'Comforts for your stay'},
-  facts:{pt:[['Quartos','Ventilador de torre em todos'],['Sala','Smart TV 43"'],['Roupas','Ferro e tábua de passar'],['Cabelos','Secador de cabelo']],en:[['Bedrooms','Tower fan in every room'],['Living room','43" Smart TV'],['Clothes','Iron and ironing board'],['Hair','Hair dryer']]},
+  facts:{pt:[['Enxoval','Roupa de cama, mesa e banho'],['Cozinha','Todos os utensílios de cozinha'],['Sala','Smart TV 43"'],['Roupas','Ferro e tábua de passar'],['Cabelos','Secador de cabelo'],['Cafezinho','Cafeteira elétrica Três Corações']],en:[['Linens','Bed, table and bath linens'],['Kitchen','All kitchen utensils'],['Living room','43" Smart TV'],['Clothes','Iron and ironing board'],['Hair','Hair dryer'],['Coffee','Três Corações electric coffee maker']]},
   st:{pt:['Tudo isso está à sua disposição durante a estadia.','Cuide dos equipamentos e avise o anfitrião se algo não funcionar.'],en:['All of this is available during your stay.','Please take care of the equipment and tell your host if something is not working.']}},
  {id:'coffee',ic:'cup',vis:'none',
   t:{pt:'Cafeteira Três Corações',en:'Três Corações coffee maker'},s:{pt:'Café de cápsula em poucos passos',en:'Capsule coffee in a few steps'},
@@ -599,7 +616,7 @@ function renderPage(){
   $('#h-eyebrow').textContent=t.eyebrow;
   $('#h-title').innerHTML=t.title;
   $('#h-lead').textContent=t.lead;
-  var ids=['info','see','eat','rate'];
+  var ids=['info','see','eat','reviews','rate'];
   $('#tabs').innerHTML=ids.map(function(i,k){return '<a href="#'+i+'" data-s="'+i+'">'+t.nav[k]+'</a>'}).join('');
   $('#quick').innerHTML=
     '<button class="pill solid" data-open="info:wifi">'+ico('wifi',18)+t.wifiQ+' <small>'+(lang==='pt'?'ver senha':'see password')+'</small></button>'+
@@ -610,6 +627,7 @@ function renderPage(){
   $('#t-info').textContent=t.info;$('#p-info').textContent=t.pInfo;
   $('#t-see').textContent=t.see;$('#p-see').textContent=t.pSee;
   $('#t-eat').textContent=t.eat;$('#p-eat').textContent=t.pEat;
+  $('#t-rev').textContent=t.rv;$('#p-rev').textContent=t.pRv;renderReviews();
   $('#t-rate').textContent=t.rate;$('#p-rate').textContent=t.pRate;
   $('#f-l').textContent='Vila DeAna · '+t.foot;
 
@@ -1039,6 +1057,17 @@ function bindMap(){
 /* ---------- fotos ---------- */
 var GAL=[{k:'facade',t:{pt:'Fachada',en:'Facade'}},{k:'dining',t:{pt:'Sala de jantar',en:'Dining room'}},{k:'sala',t:{pt:'Sala',en:'Living room'}},{k:'kitchen',t:{pt:'Cozinha',en:'Kitchen'}},{k:'suite1',t:{pt:'Suíte de casal 1',en:'Double suite 1'}},{k:'suite1b',t:{pt:'Banheiro · Suíte de casal 1',en:'Bathroom · Double suite 1'}},{k:'suite2',t:{pt:'Suíte de casal 2',en:'Double suite 2'}},{k:'suite2b',t:{pt:'Banheiro · Suíte de casal 2',en:'Bathroom · Double suite 2'}},{k:'quarto',t:{pt:'Quarto solteiro',en:'Twin bedroom'}},{k:'banheiro',t:{pt:'Banheiro social',en:'Shared bathroom'}}];
 var lbI=0;
+var REVS=[{
+ who:'Milca, Ana, Drica e Evânia',
+ pt:['Estivemos, eu e mais três amigas, na VilaDeAna, em Tiradentes. Ficamos três dias e duas noites. Foi como se tivéssemos ficado um mês! O tanto que descansamos e aproveitamos a estadia.','A Vila é simplesmente perfeita! Tudo de muito bom gosto, bem decorada, cama e móveis super confortáveis. Roupa de cama e toalhas. Assim como todos os acessórios de cozinha. Não falta nada. Sem falar da limpeza, que é impecável. O bairro é tranquilo, seguro e de fácil acesso. E a energia do lugar é sensacional! Amamos tudo e já estamos contando os dias para voltar...','A anfitriã Ana, nos respondeu na hora a qualquer dúvida, e ainda nos indicou lugares e restaurantes a conhecer.','Super recomendamos! Encontramos a "nossa casa" em Tiradentes!'],
+ en:['Me and three friends stayed at VilaDeAna, in Tiradentes. We stayed three days and two nights. It felt like a whole month! We rested so much and made the most of our stay.','The Vila is simply perfect! Everything in very good taste, beautifully decorated, super comfortable beds and furniture. Bed linens and towels. All the kitchen accessories, too. Nothing is missing. Not to mention the cleanliness, which is impeccable. The neighborhood is quiet, safe and easy to reach. And the energy of the place is amazing! We loved everything and are already counting the days to come back...','Our host Ana answered any question right away, and even recommended places and restaurants to visit.','We highly recommend it! We found "our home" in Tiradentes!']
+}];
+function renderReviews(){
+  var t=T[lang];
+  $('#rv-list').innerHTML=REVS.map(function(r){
+    return '<figure class="rvc" style="margin:0"><blockquote class="rvt" style="margin:0">'+r[lang].map(function(p){return '<p>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</p>'}).join('')+'</blockquote><figcaption class="rvf"><span class="rvn">'+r.who+'</span><span class="rvs">'+t.rvnote+'</span></figcaption></figure>';
+  }).join('');
+}
 function renderGallery(){
   var r=$('#gal');
   r.innerHTML=GAL.map(function(g,i){return '<button class="gcard" data-lb="'+i+'" aria-label="'+L(g.t)+'"><div class="gimg"><img src="'+PH[g.k]+'" alt="'+L(g.t)+'"></div><div class="gcap"><span>'+L(g.t)+'</span><i>'+(i+1)+' / '+GAL.length+'</i></div></button>'}).join('');
@@ -1107,7 +1136,7 @@ document.addEventListener('pointermove',function(e){
   var h=$('#hero');h.style.setProperty('--px',((e.clientX/innerWidth-.5)*50)+'px');h.style.setProperty('--py',((e.clientY/innerHeight-.5)*40)+'px');
 });
 /* aba ativa ao rolar */
-var secs=['info','see','eat','rate'].map(function(i){return document.getElementById(i)});
+var secs=['info','see','eat','reviews','rate'].map(function(i){return document.getElementById(i)});
 function spy(){
   var y=scrollY+130,cur='';
   secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
